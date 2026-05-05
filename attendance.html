@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10-Emerald | Attendance</title>
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+    <py-config>
+        packages = ["numpy", "matplotlib"]
+    </py-config>
+    <style>
+        body { 
+            margin: 0; 
+            font-family: "Times New Roman", Times, serif; 
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url("https://images.squarespace-cdn.com/content/v1/664c7ae50eea9c731b37e817/57651817-db71-4cb1-a2e5-73a778f19ef9/OBMC+Senior+High+School+classroom+7.jpg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            /* Smooth slide-in effect */
+            animation: slideFadeIn 0.5s ease-out;
+        }
+        @keyframes slideFadeIn {
+            0% { transform: translateX(50px); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+
+        .navbar { background-color: #000; color: #fff; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
+        .navbar a { color: #fff; text-decoration: none; margin-left: 20px; font-weight: bold; }
+        .container { max-width: 700px; margin: 50px auto; background: #fff; border: 4px solid #000; padding: 40px; text-align: center; box-shadow: 10px 10px 0px #000; }
+        h2 { font-size: 34px; text-transform: uppercase; border-bottom: 2px solid #000; display: inline-block; margin-bottom: 30px; color:#000;}
+        select, input { width: 80%; padding: 12px; margin: 10px 0; border: 2px solid #000; font-family: "Times New Roman", serif; font-size: 18px; }
+        .btn { width: 84%; background: #000; color: #fff; border: none; padding: 15px; font-weight: bold; cursor: pointer; text-transform: uppercase; font-family: "Times New Roman", serif; }
+        
+        .small-btn { width: auto; background: #fff; color: #000; border: 2px solid #000; padding: 8px 15px; font-weight: bold; cursor: pointer; font-family: "Times New Roman", serif; margin-top: 15px; }
+        .small-btn:hover { background: #000; color: #fff; }
+
+        #plot-area { margin-top: 30px; border: 1px solid #000; min-height: 300px; padding: 10px; background: #fff; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div style="font-size: 22px; font-weight: bold;">10-EMERALD</div>
+        <div>
+            <a href="index.html">Classmates</a>
+            <a href="attendance.html">Attendance</a>
+            <a href="photos.html">Gallery</a>
+        </div>
+    </div>
+    <div class="container">
+        <h2>Attendance Tracker</h2>
+        <select id="day-select">
+            <option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option>
+        </select><br>
+        <input type="number" id="absences" placeholder="Count of absences">
+        <button class="btn" py-click="submit_attendance">Update Chart</button>
+        <div id="plot-area"></div>
+        
+        <!-- Small button to fullscreen the graph -->
+        <button class="small-btn" onclick="makeFullscreen()">Fullscreen Graph</button>
+    </div>
+
+    <script>
+        function makeFullscreen() {
+            var plot = document.getElementById("plot-area");
+            if (plot.requestFullscreen) {
+                plot.requestFullscreen();
+            } else if (plot.webkitRequestFullscreen) { /* Safari */
+                plot.webkitRequestFullscreen();
+            } else if (plot.msRequestFullscreen) { /* IE11 */
+                plot.msRequestFullscreen();
+            }
+        }
+    </script>
+
+    <py-script src="main.py"></py-script>
+</body>
+</html>
